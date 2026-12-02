@@ -30,10 +30,12 @@
 
 <a href="https://baptistemazas-nutrition.github.io/cotation/"><img src="assets/carte-cotation.png" width="100%" alt="Cotation : la bonne cotation NGAP en quelques secondes, pour les médecins spécialistes, en ville comme à l'hôpital. Aucune donnée envoyée."></a>
 
+<a href="https://baptistemazas-nutrition.github.io/assistant-reglementaire/"><img src="assets/carte-reglementaire.png" width="100%" alt="Assistant réglementaire : qualifier un projet de recherche en santé en six questions (RIPH ou RNIPH, CPP, CNIL, CESREES, entrepôt de données, SNDS, échantillons, IA) et obtenir la feuille de route des démarches. Aucune donnée envoyée."></a>
+
 <p align="center"><a href="https://baptistemazas-nutrition.github.io/sosie/"><img src="assets/carte-sosie.png" width="50%" alt="Sosie : travailler avec l'IA sur des bases de données de santé sans jamais lui montrer les vraies."></a><a href="https://github.com/baptistemazas-nutrition/manuscript-agents-marketplace"><img src="assets/carte-manuscript-agents.png" width="50%" alt="Manuscript Agents : plugin Claude, de la question de recherche à l'article publié."></a><br>
 <a href="https://baptistemazas-nutrition.github.io/sous-titres/"><img src="assets/carte-sous-titres.png" width="50%" alt="Sous-titres : sous-titres en direct, traduits entre deux langues."></a><a href="https://remboursementglp1.netlify.app/"><img src="assets/carte-remboursement-glp1.png" width="50%" alt="Remboursement GLP-1 : savoir si l'on est concerné par le remboursement des traitements de l'obésité et trouver un centre spécialisé."></a></p>
 
-<p align="center"><sub>Code source : <a href="https://github.com/baptistemazas-nutrition/cotation">Cotation</a> · <a href="https://github.com/baptistemazas-nutrition/sosie">Sosie</a> · <a href="https://github.com/baptistemazas-nutrition/sous-titres">Sous-titres</a> · Manuscript Agents est dérivé d'Academic Research Skills (licence CC BY-NC 4.0).</sub></p>
+<p align="center"><sub>Code source : <a href="https://github.com/baptistemazas-nutrition/cotation">Cotation</a> · <a href="https://github.com/baptistemazas-nutrition/assistant-reglementaire">Assistant réglementaire</a> · <a href="https://github.com/baptistemazas-nutrition/sosie">Sosie</a> · <a href="https://github.com/baptistemazas-nutrition/sous-titres">Sous-titres</a> · Manuscript Agents est dérivé d'Academic Research Skills (licence CC BY-NC 4.0).</sub></p>
 
 <a id="projets"></a>
 <picture>
@@ -81,4 +83,4 @@ Membre de la SFNCM (groupes Jeunes et Communication), de la SFE et de l'ESE. Pou
 
 **Propriété intellectuelle.** Mes outils sont libres d'utilisation, mais leur code, leurs textes et leur design restent protégés par le droit d'auteur : ni copie ni exploitation commerciale sans mon accord (Manuscript Agents est sous licence CC BY-NC 4.0). Envie de développer l'un de ces projets avec moi ? Écrivez-moi sur [LinkedIn](https://www.linkedin.com/in/baptiste-mazas-577219182/).
 
-<sub>Les contenus partagés ici ont une visée d'information et de formation ; ils ne remplacent pas une consultation médicale. Dernière mise à jour : novembre 2026.</sub>
+<sub>Les contenus partagés ici ont une visée d'information et de formation ; ils ne remplacent pas une consultation médicale. Dernière mise à jour : décembre 2026.</sub>

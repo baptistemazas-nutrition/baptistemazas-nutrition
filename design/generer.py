@@ -135,6 +135,37 @@ def carte_cotation():
     return page(corps, css)
 
 
+def carte_reglementaire():
+    css = CSS_LARGE + """
+  .fichem { position:absolute; left:32px; top:34px; width:226px; padding:17px 17px 19px; border-radius:16px; background:#fff;
+            border:1px solid #E8E1D6; box-shadow:0 10px 22px rgba(27,35,51,.11); transform:rotate(-2deg); }
+  .fichem .h { font:600 10.5px/1 Inter; letter-spacing:.1em; text-transform:uppercase; color:#8A93A1; margin-bottom:6px; }
+  .ligne { display:flex; align-items:center; gap:9px; margin-top:10px; }
+  .cb { position:relative; width:14px; height:14px; flex:none; border:1.5px solid var(--vert); border-radius:2px; }
+  .cb.x::before, .cb.x::after { content:""; position:absolute; left:-2px; top:4.5px; width:15px; height:2.4px; border-radius:2px; background:#5A3EA6; }
+  .cb.x::before { transform:rotate(45deg); } .cb.x::after { transform:rotate(-45deg); }
+  .tr { flex:1; height:6px; border-radius:4px; background:#E4E8EE; } .tr.c { flex:none; width:58%; }
+  .tamp { position:absolute; right:24px; bottom:30px; transform:rotate(-8deg); color:#5A3EA6; text-align:center; padding:6px 12px 7px;
+          border:3px solid currentColor; border-radius:8px; box-shadow:inset 0 0 0 2px #FCF8F2, inset 0 0 0 3.2px currentColor;
+          background:rgba(252,248,242,.55); }
+  .tamp b { display:block; font:800 21px/1 Inter; letter-spacing:.02em; }
+  .tamp i { display:block; margin-top:3px; font:700 8.5px/1 Inter; font-style:normal; letter-spacing:.14em; text-transform:uppercase; }"""
+    vis = """<div class='vis'><div class='fichem'><div class='h'>Qualifier mon projet</div>
+      <div class='ligne'><span class='cb'></span><span class='tr'></span></div>
+      <div class='ligne'><span class='cb x'></span><span class='tr'></span></div>
+      <div class='ligne'><span class='cb'></span><span class='tr c'></span></div>
+      <div class='ligne'><span class='cb x'></span><span class='tr c'></span></div></div>
+      <div class='tamp'><b>RIPH 3\u202f?</b><i>Orientation</i></div></div>"""
+    corps = f"""<div id='c' class='marge'><div class='carte large lueur' style='width:880px; height:262px'>
+      <div class='txt'><div class='tag'>Outil en accès libre · Recherche en santé</div>
+        <div class='titre'>Assistant réglementaire</div>
+        <div class='accroche'>Qualifier un projet de recherche, en six questions.</div>
+        <div class='desc'>RIPH ou RNIPH, CPP, CNIL, CESREES, entrepôt de données, SNDS, échantillons, IA{NB}: l’orientation préliminaire et la feuille de route des démarches.</div>
+        <div class='bas'><div class='puces'><span class='puce'>Loi Jardé et CNIL</span><span class='puce or'>Aucune donnée envoyée</span></div>
+          <span class='cta plein'>Ouvrir l'outil {ico('arrow-up-right', 16, 2.2)}</span></div></div>{vis}</div></div>"""
+    return page(corps, css)
+
+
 def carte_radar():
     css = CSS_LARGE + """
   .onde { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:50%; border:1.5px solid rgba(46,90,67,.26); }
@@ -230,6 +261,7 @@ def composants():
         yield f"titre-{cle}-sombre", titre(texte, ic, True)
     yield "carte-veille-medicale", carte_veille()
     yield "carte-cotation", carte_cotation()
+    yield "carte-reglementaire", carte_reglementaire()
     yield "carte-radar", carte_radar()
     yield "carte-sosie", carte_outil("Python · Mac", "Sosie", f"Travailler avec l'IA sur des bases de données de santé, sans jamais lui montrer les vraies{NB}: elle écrit ses scripts sur un sosie fictif.", "Site et démo", "shield-check")
     yield "carte-manuscript-agents", carte_outil("Plugin Claude", "Manuscript Agents", f"De la question de recherche à l'article publié{NB}: statistiques, EQUATOR, rédaction, relecture simulée et soumission.", "Installer", "feather")
