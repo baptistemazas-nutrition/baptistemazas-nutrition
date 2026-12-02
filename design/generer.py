@@ -137,31 +137,32 @@ def carte_cotation():
 
 def carte_reglementaire():
     css = CSS_LARGE + """
-  .fichem { position:absolute; left:32px; top:34px; width:226px; padding:17px 17px 19px; border-radius:16px; background:#fff;
-            border:1px solid #E8E1D6; box-shadow:0 10px 22px rgba(27,35,51,.11); transform:rotate(-2deg); }
-  .fichem .h { font:600 10.5px/1 Inter; letter-spacing:.1em; text-transform:uppercase; color:#8A93A1; margin-bottom:6px; }
-  .ligne { display:flex; align-items:center; gap:9px; margin-top:10px; }
-  .cb { position:relative; width:14px; height:14px; flex:none; border:1.5px solid var(--vert); border-radius:2px; }
-  .cb.x::before, .cb.x::after { content:""; position:absolute; left:-2px; top:4.5px; width:15px; height:2.4px; border-radius:2px; background:#5A3EA6; }
-  .cb.x::before { transform:rotate(45deg); } .cb.x::after { transform:rotate(-45deg); }
-  .tr { flex:1; height:6px; border-radius:4px; background:#E4E8EE; } .tr.c { flex:none; width:58%; }
-  .tamp { position:absolute; right:24px; bottom:30px; transform:rotate(-8deg); color:#5A3EA6; text-align:center; padding:6px 12px 7px;
+  .echm { position:absolute; left:30px; top:28px; width:236px; padding:15px 18px 13px; border-radius:16px; background:#fff;
+          border:1px solid #E8E1D6; box-shadow:0 10px 22px rgba(27,35,51,.11); transform:rotate(-2deg); }
+  .echm .h { font:600 10.5px/1 Inter; letter-spacing:.1em; text-transform:uppercase; color:#8A93A1; margin-bottom:7px; }
+  .pal { position:relative; display:flex; align-items:center; gap:9px; height:27px; opacity:.38; }
+  .pal.in { opacity:1; }
+  .pal i { width:8px; height:20px; border-radius:2.5px; flex:none; }
+  .pal b { font:700 12px/1 Inter; color:#1B2333; width:58px; flex:none; }
+  .pal .tr { flex:1; height:5px; border-radius:4px; background:#E4E8EE; }
+  .pal .cadre { position:absolute; left:-8px; right:-8px; top:-2px; bottom:-2px; border:2px solid #5A3EA6; border-radius:8px; }
+  .tamp { position:absolute; right:20px; bottom:24px; transform:rotate(-8deg); color:#5A3EA6; text-align:center; padding:6px 12px 7px;
           border:3px solid currentColor; border-radius:8px; box-shadow:inset 0 0 0 2px #FCF8F2, inset 0 0 0 3.2px currentColor;
-          background:rgba(252,248,242,.55); }
+          background:rgba(252,248,242,.8); }
   .tamp b { display:block; font:800 21px/1 Inter; letter-spacing:.02em; }
   .tamp i { display:block; margin-top:3px; font:700 8.5px/1 Inter; font-style:normal; letter-spacing:.14em; text-transform:uppercase; }"""
-    vis = """<div class='vis'><div class='fichem'><div class='h'>Qualifier mon projet</div>
-      <div class='ligne'><span class='cb'></span><span class='tr'></span></div>
-      <div class='ligne'><span class='cb x'></span><span class='tr'></span></div>
-      <div class='ligne'><span class='cb'></span><span class='tr c'></span></div>
-      <div class='ligne'><span class='cb x'></span><span class='tr c'></span></div></div>
+    paliers = [("RIPH 1", "#6A4BD8", ""), ("RIPH 2", "#9179E8", ""), ("RIPH 3", "#B9ABF1", "in"),
+               ("MR-004", "#6AAA8F", ""), ("Interne", "#A3CAB7", ""), ("RGPD", "#C9DDD2", "")]
+    lignes = "".join(f"<div class='pal {c}'><i style='background:{col}'></i><b>{n}</b><span class='tr'></span>"
+                     + ("<span class='cadre'></span>" if c else "") + "</div>" for n, col, c in paliers)
+    vis = f"""<div class='vis'><div class='echm'><div class='h'>Orientation</div>{lignes}</div>
       <div class='tamp'><b>RIPH 3\u202f?</b><i>Orientation</i></div></div>"""
     corps = f"""<div id='c' class='marge'><div class='carte large lueur' style='width:880px; height:262px'>
       <div class='txt'><div class='tag'>Outil en accès libre · Recherche en santé</div>
         <div class='titre'>Assistant réglementaire</div>
-        <div class='accroche'>Qualifier un projet de recherche, en six questions.</div>
-        <div class='desc'>RIPH ou RNIPH, CPP, CNIL, CESREES, entrepôt de données, SNDS, échantillons, IA{NB}: l’orientation préliminaire et la feuille de route des démarches.</div>
-        <div class='bas'><div class='puces'><span class='puce'>Loi Jardé et CNIL</span><span class='puce or'>Aucune donnée envoyée</span></div>
+        <div class='accroche'>Votre projet de recherche, de l’idée aux autorisations.</div>
+        <div class='desc'>Posez votre question ou décrivez votre projet{NB}: le cadre qui s’applique et les démarches dans l’ordre, jusqu’à la mention éthique de l’article.</div>
+        <div class='bas'><div class='puces'><span class='puce'>Loi Jardé, CNIL, ANSM</span><span class='puce or'>Gratuit, rien n’est envoyé</span></div>
           <span class='cta plein'>Ouvrir l'outil {ico('arrow-up-right', 16, 2.2)}</span></div></div>{vis}</div></div>"""
     return page(corps, css)
 
